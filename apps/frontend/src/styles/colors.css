@@ -1,0 +1,196 @@
+/* DigiDining Design System — Single Source of Truth */
+
+:root {
+  /* ─── FOUNDATION (canvas / surfaces) ────────────── */
+  --color-canvas-bone:    #F0EEE9;
+  --color-canvas-warm:    #ECEAE4;
+  --color-surface-pure:   #FFFFFF;
+  --color-surface-raised: #FAFAF8;
+  --color-field-mist:     #E8E5DF;
+  --color-field-deep:     #DEDAD2;
+
+  /* ─── BRAND & STATES ────────────────────────────── */
+  --color-brand-persimmon:   #E34234;
+  --color-brand-persimmon-dark: #C9392C;
+  --color-brand-persimmon-light: #F06559;
+  --color-status-jade:       #2E5A47;
+  --color-status-terracotta: #D99441;
+
+  /* ─── TYPOGRAPHY ────────────────────────────────── */
+  --color-text-ink:     #1A1A1A;
+  --color-text-charcoal: #2D2D2D;
+  --color-text-pebble:  #858481;
+  --color-text-muted:   #A8A6A3;
+  --color-text-inverse: #FFFFFF;
+
+  /* ─── BORDERS ────────────────────────────────────── */
+  --color-stroke-sand:  #DEDBD3;
+  --color-stroke-light: #ECEAE4;
+  --color-stroke-medium: #CCCAC2;
+
+  /* ─── BORDER RADIUS ──────────────────────────────── */
+  --radius-xs:         6px;
+  --radius-sm:         10px;
+  --radius-md:         14px;
+  --radius-lg:         18px;
+  --radius-xl:         24px;
+  --radius-2xl:        32px;
+  --radius-full:       9999px;
+
+  /* Legacy aliases */
+  --radius-bento-sm:    12px;
+  --radius-bento-md:    18px;
+  --radius-bento-lg:    24px;
+  --radius-bento-xl:    35px;
+
+  /* ─── ELEVATION / SHADOWS ────────────────────────── */
+  /* Elevation 0 — flat, no shadow */
+  --shadow-none:        none;
+
+  /* Elevation 1 — cards, subtle */
+  --shadow-xs:          0 1px 3px rgba(26, 26, 26, 0.05), 0 1px 2px rgba(26, 26, 26, 0.04);
+
+  /* Elevation 2 — floating cards */
+  --shadow-sm:          0 2px 8px rgba(26, 26, 26, 0.06), 0 1px 3px rgba(26, 26, 26, 0.04);
+
+  /* Elevation 3 — panels, sidebars */
+  --shadow-organic:     0 4px 16px rgba(26, 26, 26, 0.06), 0 1px 4px rgba(26, 26, 26, 0.04);
+
+  /* Elevation 4 — lifted cards */
+  --shadow-md:          0 8px 24px rgba(26, 26, 26, 0.08), 0 2px 6px rgba(26, 26, 26, 0.04);
+
+  /* Elevation 5 — modals, dropdowns */
+  --shadow-lifted:      0 16px 40px rgba(26, 26, 26, 0.10), 0 4px 12px rgba(26, 26, 26, 0.06);
+
+  /* Elevation 6 — overlays */
+  --shadow-high:        0 24px 60px rgba(26, 26, 26, 0.14), 0 8px 20px rgba(26, 26, 26, 0.08);
+
+  /* Elevation 7 — modals center stage */
+  --shadow-modal:       0 32px 80px rgba(15, 23, 42, 0.22), 0 8px 24px rgba(15, 23, 42, 0.10);
+
+  /* Brand-tinted shadows */
+  --shadow-brand-sm:    0 4px 14px rgba(227, 66, 52, 0.18), 0 1px 4px rgba(227, 66, 52, 0.10);
+  --shadow-brand-md:    0 8px 24px rgba(227, 66, 52, 0.24), 0 2px 8px rgba(227, 66, 52, 0.12);
+  --shadow-brand-lg:    0 14px 36px rgba(227, 66, 52, 0.30), 0 4px 12px rgba(227, 66, 52, 0.16);
+
+  /* ─── INTERACTION ───────────────────────────────── */
+  --color-hover-lift:   rgba(26, 26, 26, 0.03);
+  --color-focus-ring:   rgba(227, 66, 52, 0.30);
+  --color-focus-ring-offset: 2px;
+
+  /* ─── DARK SURFACE (Nav backgrounds / KDS) ──────── */
+  --color-nav-slate:       #1E293B;
+  --color-nav-slate-deep:  #0F172A;
+  --color-nav-slate-mid:   #2A3A50;
+
+  /* ─── KDS DARK THEME ────────────────────────────── */
+  --color-kds-bg:       #0F172A;
+  --color-kds-surface:  #1E293B;
+  --color-kds-surface2: #334155;
+  --color-kds-text:     #E2E8F0;
+  --color-kds-muted:    #94A3B8;
+
+  /* ─── STATUS TINTS ──────────────────────────────── */
+  --color-success-bg: #DCFCE7;
+  --color-success-bg-muted: #F0FDF4;
+  --color-success-fg: #059669;
+  --color-success-border: #BBF7D0;
+
+  --color-warning-bg: #FFF7ED;
+  --color-warning-bg-muted: #FFFBF5;
+  --color-warning-fg: #D97706;
+  --color-warning-fg-alt: #F97316;
+  --color-warning-border: #FED7AA;
+
+  --color-error-bg:   #FEF2F2;
+  --color-error-bg-muted: #FFF5F5;
+  --color-error-fg:   #DC2626;
+  --color-error-border: #FECACA;
+
+  --color-info-bg:    #EFF6FF;
+  --color-info-bg-muted: #F5F9FF;
+  --color-info-fg:    #2563EB;
+  --color-info-border: #BFDBFE;
+
+  --color-neutral-bg: #F5F4F1;
+  --color-neutral-fg: #6B7280;
+
+  /* ─── SPACING SCALE ─────────────────────────────── */
+  --space-1:    2px;
+  --space-2:    4px;
+  --space-3:    6px;
+  --space-4:    8px;
+  --space-5:    10px;
+  --space-6:    12px;
+  --space-8:    16px;
+  --space-10:   20px;
+  --space-12:   24px;
+  --space-14:   28px;
+  --space-16:   32px;
+  --space-20:   40px;
+  --space-24:   48px;
+  --space-32:   64px;
+
+  /* Named aliases (keep backward compat) */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   32px;
+  --space-2xl:  40px;
+  --space-3xl:  48px;
+
+  /* ─── TYPOGRAPHY SCALE ──────────────────────────── */
+  --text-2xs:  0.6875rem; /* 11px */
+  --text-xs:   0.75rem;   /* 12px */
+  --text-sm:   0.8125rem; /* 13px */
+  --text-base: 0.9375rem; /* 15px */
+  --text-lg:   1.125rem;  /* 18px */
+  --text-xl:   1.25rem;   /* 20px */
+  --text-2xl:  1.5rem;    /* 24px */
+  --text-3xl:  2rem;      /* 32px */
+
+  --leading-none:   1;
+  --leading-tight:  1.2;
+  --leading-snug:   1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose:  1.7;
+
+  /* ─── FONT WEIGHTS ──────────────────────────────── */
+  --font-normal:    400;
+  --font-medium:    500;
+  --font-semibold:  600;
+  --font-bold:      700;
+  --font-extrabold: 800;
+  --font-black:     900;
+
+  /* ─── PRIMARY SCALE (Tailwind compat) ───────────── */
+  --color-primary-50:  #fef4f2;
+  --color-primary-100: #fee9e6;
+  --color-primary-200: #fcd2cd;
+  --color-primary-300: #fabba1;
+  --color-primary-400: #f48a77;
+  --color-primary-500: #e34234;
+  --color-primary-600: #cc392c;
+  --color-primary-700: #aa2f23;
+  --color-primary-800: #89261c;
+  --color-primary-900: #6f1f17;
+
+  /* ─── CONVENIENCE ALIASES ───────────────────────── */
+  --color-white:        #FFFFFF;
+  --color-black:        #0A0A0A;
+  --color-bg-main:      var(--color-canvas-bone);
+  --color-text-primary: var(--color-text-ink);
+
+  /* ─── TRANSITIONS ───────────────────────────────── */
+  --ease-default:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:        cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:       cubic-bezier(0, 0, 0.2, 1);
+  --ease-bounce:    cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --duration-fast:  100ms;
+  --duration-base:  150ms;
+  --duration-slow:  250ms;
+  --duration-enter: 300ms;
+}

@@ -1,0 +1,8 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# pnpm 11+: allow esbuild postinstall (native binary). onlyBuiltDependencies was removed in v11.
+# https://pnpm.io/settings#allowbuilds
+allowBuilds:
+  esbuild: true

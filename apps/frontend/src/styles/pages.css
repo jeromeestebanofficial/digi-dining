@@ -1,0 +1,166 @@
+/* DigiDining Shared Page Patterns
+ * Page-level scaffolds and shared structural helpers.
+ */
+
+/* ─── PAGE VIEWPORT (standard back-button pages) ─── */
+.page-viewport {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-canvas-bone);
+  color: var(--color-text-ink);
+  overflow: hidden;
+}
+
+.page-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3xl) var(--space-2xl) 100px;
+}
+
+.page-scroll-area > * {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ─── PAGE HEADER ────────────────────────────────── */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.page-header__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-header__title {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.2rem + 1vw, 1.75rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--color-text-ink);
+  line-height: var(--leading-tight);
+}
+
+.page-header__subtitle {
+  margin: 0;
+  color: var(--color-text-pebble);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+/* ─── AUTH VIEWPORT ──────────────────────────────── */
+.auth-viewport {
+  position: fixed;
+  inset: 0;
+  background: var(--color-canvas-bone);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: var(--space-lg);
+}
+
+.auth-card {
+  background: var(--color-surface-pure);
+  border-radius: var(--radius-bento-xl);
+  border: 1px solid var(--color-stroke-sand);
+  padding: var(--space-3xl);
+  box-shadow: var(--shadow-lifted);
+  width: 100%;
+  max-width: 480px;
+}
+
+/* ─── TOOLBAR ROW (search + filters) ─────────────── */
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.toolbar-row .search-box {
+  flex: 1;
+  min-width: 200px;
+  background: var(--color-surface-pure);
+  border: 1px solid var(--color-stroke-sand);
+  border-radius: var(--radius-bento-sm);
+  padding: 10px var(--space-md);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-ink);
+  transition: border-color 0.15s;
+}
+
+.toolbar-row .search-box:focus {
+  outline: none;
+  border-color: var(--color-brand-persimmon);
+}
+
+/* ─── EMPTY / COMING-SOON STATE ──────────────────── */
+.page-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-3xl) var(--space-lg);
+  min-height: 300px;
+}
+
+.page-empty__icon {
+  font-size: 48px;
+  margin-bottom: var(--space-md);
+  opacity: 0.5;
+}
+
+.page-empty__title {
+  font-size: var(--text-xl);
+  font-weight: 900;
+  margin: 0 0 var(--space-sm);
+}
+
+.page-empty__sub {
+  font-size: var(--text-sm);
+  color: var(--color-text-pebble);
+  font-weight: 600;
+  max-width: 400px;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .page-scroll-area {
+    padding: var(--space-xl) var(--space-md) 80px;
+  }
+
+  .auth-card {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .page-header {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .page-header__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

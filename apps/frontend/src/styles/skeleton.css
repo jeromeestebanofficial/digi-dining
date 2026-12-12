@@ -1,0 +1,309 @@
+/* DigiDining Skeleton Loading System
+ * Reusable shimmer primitives + page-specific compositions
+ */
+
+/* ─── BASE SHIMMER ───────────────────────────────── */
+.sk-root { width: 100%; }
+
+.sk {
+  background: linear-gradient(90deg,
+    var(--color-field-mist) 25%,
+    var(--color-surface-pure) 37%,
+    var(--color-field-mist) 63%
+  );
+  background-size: 400% 100%;
+  animation: sk-shimmer 1.2s ease infinite;
+}
+
+/* ─── SHAPE PRIMITIVES ───────────────────────────── */
+.sk-line   { height: 14px; border-radius: 8px; }
+.sk-title  { height: 24px; border-radius: 10px; }
+.sk-card   { height: 110px; border-radius: var(--radius-bento-sm); }
+.sk-pill   { height: 28px; border-radius: 999px; }
+.sk-circle { width: 42px; height: 42px; border-radius: 999px; }
+.sk-input  { height: 48px; border-radius: var(--radius-bento-sm); }
+.sk-chip   { height: 32px; width: 120px; border-radius: 999px; }
+.sk-nav-item { height: 40px; border-radius: var(--radius-bento-sm); }
+.sk-btn    { height: 44px; width: 120px; border-radius: var(--radius-bento-sm); }
+.sk-table-row { height: 44px; border-radius: 6px; }
+
+/* ─── CONTAINERS ─────────────────────────────────── */
+.sk-grid {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.sk-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.sk-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.sk-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.sk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sk-row {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.sk-surface {
+  background: var(--color-surface-pure);
+  border: 1px solid var(--color-stroke-sand);
+  border-radius: var(--radius-bento-lg);
+  padding: var(--space-lg);
+}
+
+/* ═══════════════════════════════════════════════════
+   PAGE-SPECIFIC SKELETON COMPOSITIONS
+   Used inline via class when page is loading
+   ═══════════════════════════════════════════════════ */
+
+/* ─── DASHBOARD ──────────────────────────────────── */
+.sk-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-2xl);
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--color-canvas-bone);
+}
+
+.sk-dashboard__topbar {
+  height: 64px;
+  background: var(--color-surface-pure);
+  border-radius: var(--radius-bento-lg);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-lg);
+  gap: var(--space-md);
+}
+
+.sk-dashboard__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+/* ─── POS ────────────────────────────────────────── */
+.sk-pos {
+  display: flex;
+  height: 100vh;
+  background: var(--color-canvas-bone);
+}
+
+.sk-pos__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}
+
+.sk-pos__categories {
+  display: flex;
+  gap: var(--space-sm);
+  overflow: hidden;
+}
+
+.sk-pos__products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  flex: 1;
+}
+
+.sk-pos__sidebar {
+  width: 400px;
+  border-left: 1px solid var(--color-stroke-sand);
+  background: var(--color-surface-pure);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ─── KDS ────────────────────────────────────────── */
+.sk-kds {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--color-kds-bg);
+  padding: var(--space-lg);
+  gap: var(--space-md);
+}
+
+.sk-kds__lanes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  flex: 1;
+}
+
+.sk-kds__lane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.sk-kds .sk-surface {
+  background: var(--color-kds-surface);
+  border-color: var(--color-kds-surface2, #334155);
+}
+
+.sk-kds .sk {
+  background: linear-gradient(90deg, #1E293B 25%, #334155 37%, #1E293B 63%);
+  background-size: 400% 100%;
+  animation: sk-shimmer 1.2s ease infinite;
+}
+
+/* ─── STAFF ──────────────────────────────────────── */
+.sk-staff {
+  padding: var(--space-3xl) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--color-canvas-bone);
+}
+
+.sk-staff__tabs {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.sk-staff__table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* ─── BRANCH ─────────────────────────────────────── */
+.sk-branch {
+  padding: var(--space-3xl) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--color-canvas-bone);
+}
+
+.sk-branch__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+/* ─── MENUS ──────────────────────────────────────── */
+.sk-menus {
+  padding: var(--space-3xl) var(--space-2xl);
+  display: flex;
+  gap: var(--space-lg);
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--color-canvas-bone);
+}
+
+.sk-menus__sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.sk-menus__items {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-md);
+  align-content: start;
+}
+
+/* ─── SETTINGS ───────────────────────────────────── */
+.sk-settings {
+  padding: var(--space-3xl) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--color-canvas-bone);
+}
+
+.sk-settings__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ─── BILLING ────────────────────────────────────── */
+.sk-billing {
+  padding: var(--space-3xl) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--color-canvas-bone);
+}
+
+.sk-billing__plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+/* ─── AUTH ────────────────────────────────────────── */
+.sk-auth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--color-canvas-bone);
+}
+
+.sk-auth__card {
+  width: 100%;
+  max-width: 480px;
+  padding: var(--space-3xl);
+}
+
+/* ─── ANIMATION ──────────────────────────────────── */
+@keyframes sk-shimmer {
+  0%   { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .sk-grid.cols-3,
+  .sk-grid.cols-4,
+  .sk-dashboard__cards,
+  .sk-pos__products,
+  .sk-kds__lanes,
+  .sk-branch__grid,
+  .sk-billing__plans {
+    grid-template-columns: 1fr;
+  }
+
+  .sk-pos { flex-direction: column; }
+  .sk-pos__sidebar { width: 100%; border-left: none; }
+  .sk-menus { flex-direction: column; }
+  .sk-menus__sidebar { width: 100%; }
+
+  .sk-staff, .sk-branch, .sk-menus, .sk-settings, .sk-billing {
+    padding: var(--space-xl) var(--space-md);
+  }
+}

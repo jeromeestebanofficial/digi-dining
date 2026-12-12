@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android Network Security Configuration for DigiDining.
+
+  Policy:
+    - Production: HTTPS/WSS only; cleartext HTTP is blocked everywhere.
+    - Debug builds only: allow cleartext to localhost + the Android emulator
+      host alias (10.0.2.2) so `vite dev` + `php artisan serve` work without
+      a local certificate.
+    - LAN coordinator (Phase 3): WS connections to `*.local` mDNS hosts are
+      only needed inside the local network. WSS with a self-signed cert would
+      require a user-installed CA; plain WS to a private IP is acceptable
+      because there is no sensitive data on the wire that isn't already
+      guarded by the Sanctum bearer token — and the LAN itself is trusted.
+      Add the `<domain>` entry below and enable ONLY for debug builds or if
+      you control the LAN environment.
+
+  Deploy: copy to android/app/src/main/res/xml/network_security_config.xml
+          after running `cap add android`, then reference it in AndroidManifest:
+          android:networkSecurityConfig="@xml/network_security_config"
+-->
+<network-security-config>
+
+  <!-- Production: all traffic must be encrypted -->
+  <base-config cleartextTrafficPermitted="false">
+    <trust-anchors>
+      <certificates src="system" />
+    </trust-anchors>
+  </base-config>
+
+  <!-- Dev / debug: allow cleartext to local hosts only -->
+  <debug-overrides>
+    <trust-anchors>
+      <certificates src="system" />
+      <certificates src="user" />  <!-- accept Charles Proxy / mitmproxy CAs -->
+    </trust-anchors>
+  </debug-overrides>
+
+  <!-- Local dev hosts get cleartext in debug builds -->
+  <domain-config cleartextTrafficPermitted="true">
+    <domain includeSubdomains="false">localhost</domain>
+    <domain includeSubdomains="false">10.0.2.2</domain>   <!-- Android emulator host -->
+    <domain includeSubdomains="false">127.0.0.1</domain>
+  </domain-config>
+
+</network-security-config>

@@ -1,0 +1,55 @@
+// ── Signing configuration fragment ────────────────────────────────────────────
+//
+// Merge this block into android/app/build.gradle after `cap add android`.
+// The apply-hardening.sh script does this automatically.
+//
+// This fragment:
+//   1. Loads credentials from keystore.properties (never hardcoded).
+//   2. Adds a release signingConfig referencing those credentials.
+//   3. Enables R8 minification + our ProGuard rules for release builds.
+//   4. Disables WebView debugging in release (security hardening).
+//   5. Enables debuggable only for debug builds.
+//
+// ─────────────────────────────────────────────────────────────────────────────
+//
+// PASTE THIS at the TOP of android/app/build.gradle (before the android { } block):
+//
+//   def keystorePropertiesFile = rootProject.file("keystore.properties")
+//   def keystoreProperties = new Properties()
+//   if (keystorePropertiesFile.exists()) {
+//       keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+//   }
+//
+// REPLACE the existing android { ... buildTypes { release { ... } } } section with:
+
+android {
+    // ... (keep existing namespace, compileSdkVersion, defaultConfig as-is) ...
+
+    signingConfigs {
+        release {
+            storeFile     file(keystoreProperties['storeFile'])
+            storePassword keystoreProperties['storePassword']
+            keyAlias      keystoreProperties['keyAlias']
+            keyPassword   keystoreProperties['keyPassword']
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            // WebView debugging ON for dev builds — toggled off in release.
+            // Capacitor sets this via WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
+            // so no explicit flag needed here; keeping for documentation clarity.
+        }
+        release {
+            debuggable          false
+            minifyEnabled       true
+            shrinkResources     true
+            signingConfig       signingConfigs.release
+            proguardFiles(
+                getDefaultProguardFile('proguard-android-optimize.txt'),
+                'proguard-rules.pro'
+            )
+        }
+    }
+}
